@@ -1,0 +1,23 @@
+# Core LLM and workflow
+langchain>=0.2.0
+langgraph>=0.0.50
+
+# Embeddings and vector database
+sentence-transformers>=2.2.2
+chromadb>=0.4.22
+
+# API clients
+openai>=1.30.0
+anthropic>=0.21.3
+PyGithub>=2.3.0
+
+# Local LLMs (Mixtral, LLaMA)
+llama-cpp-python>=0.2.76
+
+# Web service
+fastapi>=0.110.0
+uvicorn>=0.29.0
+
+# Utilities
+python-dotenv>=1.0.1
+requests>=2.32.0
