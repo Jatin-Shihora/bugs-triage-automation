@@ -2,4 +2,23 @@
 .env
 
 
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# local models
+models/
+
+# sensitive data
+data/raw/
+data/cleaned/
+
+.vscode/
+.idea/
+
+.DS_Store
+Thumbs.db
+
 README.md
