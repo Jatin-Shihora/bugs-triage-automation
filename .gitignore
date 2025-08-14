@@ -22,3 +22,6 @@ data/cleaned/
 Thumbs.db
 
 README.md
+# secrets / generated
+*.pem
+data/vector_db/
