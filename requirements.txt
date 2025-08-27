@@ -21,3 +21,14 @@ uvicorn>=0.29.0
 # Utilities
 python-dotenv>=1.0.1
 requests>=2.32.0
+
+# checks whether your API key is valid, List available models, Verify access to specific models (e.g., GPT-4), Fetch usage stats like rate limits or account usage, Provide concise, consistent validation logic
+openai-api-key-verifier
+
+
+
+langchain-openai
+langchain-anthropic
+tiktoken
+httpx
+python-dotenv
