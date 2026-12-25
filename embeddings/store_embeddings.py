@@ -14,7 +14,7 @@ os.makedirs(db_dir, exist_ok=True)
 
 # Load the embedding model on GPU
 print("📦 Loading embedding model (using GPU if available)...")
-model = SentenceTransformer("all-MiniLM-L6-v2", device="cuda")
+model = SentenceTransformer("all-MiniLM-L6-v2")
 
 # Initialize ChromaDB client
 client = chromadb.PersistentClient(path=db_dir)

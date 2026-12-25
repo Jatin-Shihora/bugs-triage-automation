@@ -3,7 +3,7 @@ import chromadb
 def test_embedding_health():
     # Connect to existing ChromaDB
     client = chromadb.PersistentClient(path="data/vector_db")
-    collection = client.get_or_create_collection("bug_embeddings")
+    collection = client.get_or_create_collection("bug_reports")
 
     # Check collection is not empty
     count = collection.count()

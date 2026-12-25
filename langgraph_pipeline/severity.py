@@ -97,7 +97,6 @@ def _llm_inference_openai(prompt: str) -> str:
         {"role": "user", "content": prompt},
     ]
     result = llm.invoke(msg)
-    print("DEBUG OpenAI result:", result)  # 👈 see what comes back
     return getattr(result, "content", str(result))
 
 
@@ -173,8 +172,6 @@ def classify_severity(state: Dict[str, Any]) -> Dict[str, Any]:
     for provider in providers:
         try:
             raw = provider(prompt)
-
-            print(f"\n--- RAW LLM OUTPUT for Severity ---\n{raw}\n-----------------------------------\n")
 
             out = _parse_json(raw)
             # normalize label

@@ -1,4 +1,5 @@
 import os
+import logging
 import hmac
 import hashlib
 from fastapi import FastAPI, Request, HTTPException, BackgroundTasks
@@ -9,6 +10,8 @@ load_dotenv(override=True)
 
 from langgraph_pipeline.pipeline import run_pipeline
 from app.github_integration import post_comment_on_issue, format_issue_comment
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI()
 
@@ -73,5 +76,12 @@ def process_issue_and_comment(issue_report: str, repo_full_name: str, issue_numb
         post_comment_on_issue(repo_full_name, issue_number, comment_body)
 
     except Exception as e:
-        print(f"An error occurred during issue processing: {e}")
-        post_comment_on_issue(repo_full_name, issue_number, f"Error processing issue: {e}")
+        logger.exception("Error processing issue %s#%s", repo_full_name, issue_number)
+        try:
+            post_comment_on_issue(
+                repo_full_name,
+                issue_number,
+                "Sorry, the automated triage bot hit an error while analysing this issue.",
+            )
+        except Exception:
+            logger.exception("Failed to post fallback comment on %s#%s", repo_full_name, issue_number)

@@ -21,7 +21,6 @@ data/cleaned/
 .DS_Store
 Thumbs.db
 
-README.md
 # secrets / generated
 *.pem
 data/vector_db/

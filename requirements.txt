@@ -20,6 +20,9 @@ uvicorn>=0.29.0
 
 # Utilities
 python-dotenv>=1.0.1
+PyJWT>=2.8.0
+cryptography>=42.0.0
+tqdm>=4.66.0
 requests>=2.32.0
 
 # checks whether your API key is valid, List available models, Verify access to specific models (e.g., GPT-4), Fetch usage stats like rate limits or account usage, Provide concise, consistent validation logic
@@ -31,4 +34,6 @@ langchain-openai
 langchain-anthropic
 tiktoken
 httpx
-python-dotenv
+
+# Testing
+pytest>=8.0.0
