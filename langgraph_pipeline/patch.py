@@ -107,8 +107,6 @@ def _invoke_local(prompt: str) -> str:
 
 def _parse_json(s: str) -> Dict[str, Any]:
     s = s.strip()
-    if s.startswith("```"):
-        s = s.split("```", 2)[1]
     start, end = s.find("{"), s.rfind("}")
     if start != -1 and end != -1:
         s = s[start : end + 1]

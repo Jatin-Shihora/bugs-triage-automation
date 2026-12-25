@@ -113,8 +113,6 @@ def _parse_json(s: str) -> Dict[str, Any]:
     # With the new approach, this function might not need to be as defensive
     # but it's good practice to keep the robust parsing.
     s = s.strip()
-    if s.startswith("```"):
-        s = s.split("```", 2)[1]
     start, end = s.find("{"), s.rfind("}")
     if start != -1 and end != -1:
         s = s[start : end + 1]

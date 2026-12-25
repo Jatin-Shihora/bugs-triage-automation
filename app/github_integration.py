@@ -44,7 +44,7 @@ def get_github_app_auth():
     payload = {
         "iat": int(time.time()),
         "exp": int(time.time()) + 60 * 10, # Token expires in 10 minutes
-        "iss": int(app_id),
+        "iss": str(app_id),
     }
     encoded_jwt = jwt.encode(payload, private_key_pem, algorithm="RS256")
 

@@ -142,6 +142,10 @@ def _parse_json(s: str) -> SeverityOutput:
         raise ValueError("LLM returned an empty response.")
 
     # The response should now be clean JSON, so we can try to load it directly.
+    start, end = s.find("{"), s.rfind("}")
+    if start != -1 and end != -1:
+        s = s[start : end + 1]
+
     try:
         data = json.loads(s)
         return SeverityOutput(**data)
